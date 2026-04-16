@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DineXpress - Reservation</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Poppins", "Trebuchet MS", sans-serif;
+      background:
+        linear-gradient(rgba(249, 241, 228, 0.8), rgba(249, 241, 228, 0.9)),
+        url("background.jpeg") center center / cover no-repeat fixed;
+      color: #1f1f1f;
+    }
+
+    header {
+      background: linear-gradient(90deg, #a63227 0%, #c64735 58%, #da6956 100%);
+      color: white;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 12px 24px rgba(71, 21, 15, 0.24);
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 78px);
+      padding: 24px;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.94);
+      width: 95%;
+      max-width: 540px;
+      padding: 34px;
+      border-radius: 22px;
+      box-shadow: 0 18px 36px rgba(50, 23, 16, 0.2);
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    .box h2 {
+      color: #b83a2d;
+      margin-bottom: 18px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 12px;
+      border: 1px solid #d7d7d7;
+      font-size: 15px;
+      background: #fff;
+    }
+
+    button {
+      border: none;
+      padding: 13px;
+      width: 100%;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      color: #fff;
+      background: linear-gradient(120deg, #b83a2d, #cf4d3b);
+    }
+
+    button:hover {
+      filter: brightness(1.04);
+    }
+
+    .back {
+      background: #595959;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Table Reservation</h1>
+  </header>
+
+  <div class="container">
+    <div class="box">
+
+      <h2>Reserve a Table</h2>
+
+      <input type="text" id="name" placeholder="Your Name" required>
+
+      <input 
+        type="tel"
+        id="guests"
+        placeholder="Enter your Phone number (09123456789)"
+        maxlength="11"
+        inputmode="numeric"
+        oninput="this.value = this.value.replace(/[^0-9]/g,'').slice(0,11)"
+        required
+      >
+
+      <input type="date" id="date" required>
+      <input type="time" id="time" required>
+
+      <select id="table">
+        <option value="">Select Table Type</option>
+        <option>2 Persons</option>
+        <option>4 Persons</option>
+        <option>6 Persons</option>
+        <option>Family Table</option>
+      </select>
+
+      <button onclick="reserve()">Confirm Reservation</button>
+      <button class="back" onclick="goBack()">Back</button>
+
+    </div>
+  </div>
+
+  <script>
+    function reserve() {
+      let name = document.getElementById("name").value;
+      let phone = document.getElementById("guests").value;
+      let date = document.getElementById("date").value;
+      let time = document.getElementById("time").value;
+      let table = document.getElementById("table").value;
+
+      if (!name || !phone || !date || !time || !table) {
+        alert("Please fill all fields!");
+        return;
+      }
+
+      if (phone.length !== 11) {
+        alert("Phone number must be exactly 11 digits!");
+        return;
+      }
+
+      let reservation = {
+        name,
+        phone,
+        date,
+        time,
+        table
+      };
+
+      localStorage.setItem("reservation", JSON.stringify(reservation));
+
+      window.location.href = "reservation-success.html";
+    }
+
+    function goBack() {
+      window.location.href = "selection.html";
+    }
+  </script>
+
+</body>
+</html>

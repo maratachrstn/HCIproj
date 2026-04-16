@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DineXpress - Dashboard</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Poppins", "Trebuchet MS", sans-serif;
+      color: #1f1f1f;
+      background:
+        linear-gradient(rgba(249, 241, 228, 0.72), rgba(249, 241, 228, 0.86)),
+        url("background.jpeg") center center / cover no-repeat fixed;
+    }
+
+    header {
+      background: linear-gradient(90deg, #a63227 0%, #c64735 58%, #da6956 100%);
+      color: white;
+      padding: 16px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 12px 24px rgba(71, 21, 15, 0.24);
+    }
+
+    .logout-btn {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 80px);
+      gap: 28px;
+      flex-wrap: wrap;
+      padding: 26px;
+    }
+
+    .card {
+      width: min(360px, 92vw);
+      min-height: 280px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 22px;
+      box-shadow: 0 18px 36px rgba(50, 23, 16, 0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      padding: 26px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 40px rgba(50, 23, 16, 0.28);
+    }
+
+    .card h2 {
+      color: #b83a2d;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 1rem;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .card button {
+      padding: 11px 22px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      background: linear-gradient(120deg, #b83a2d, #cf4d3b);
+      color: white;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Welcome to DineXpress</h1>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </header>
+
+  <div class="container">
+
+    <div class="card" onclick="goFood()">
+      <h2>Food Ordering</h2>
+      <p>Order your favorite Filipino meals in just a few taps.</p>
+      <button>Enter</button>
+    </div>
+
+    <div class="card" onclick="goReserve()">
+      <h2>Reservation</h2>
+      <p>Book a table quickly for your dine-in experience.</p>
+      <button>Enter</button>
+    </div>
+
+  </div>
+
+  <script>
+    function goFood() {
+      window.location.href = "menu.html";
+    }
+
+    function goReserve() {
+      window.location.href = "reservation.html";
+    }
+
+    function logout() {
+      localStorage.removeItem("isLoggedIn");
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>

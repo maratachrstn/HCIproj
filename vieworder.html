@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Receipt</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Poppins", "Trebuchet MS", sans-serif;
+      background:
+        linear-gradient(rgba(249, 241, 228, 0.8), rgba(249, 241, 228, 0.9)),
+        url("background.jpeg") center center / cover no-repeat fixed;
+      color: #1f1f1f;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 24px auto;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.94);
+      padding: 28px;
+      border-radius: 20px;
+      box-shadow: 0 18px 36px rgba(50, 23, 16, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    h2 {
+      text-align: center;
+      color: #b83a2d;
+      margin-bottom: 14px;
+    }
+
+    .section {
+      margin-top: 14px;
+      font-size: 15px;
+      line-height: 1.7;
+      background: #fff8ef;
+      border: 1px solid #f1dfc9;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:first-of-type {
+      background: linear-gradient(120deg, #b83a2d, #cf4d3b);
+    }
+
+    button.clear {
+      background: #4d4d4d;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="box">
+
+      <h2>Order Receipt</h2>
+
+      <div class="section" id="customer"></div>
+
+      <div class="section" id="orders"></div>
+
+      <button onclick="back()">Back</button>
+      <button class="clear" onclick="clearReceipt()">Clear Receipt</button>
+
+    </div>
+  </div>
+
+  <script>
+    function loadReceipt() {
+      let orders = JSON.parse(localStorage.getItem("orders")) || [];
+      let customer = JSON.parse(localStorage.getItem("customer")) || {};
+
+      document.getElementById("customer").innerHTML = `
+        <strong>Name:</strong> ${customer.name || ""}<br>
+        <strong>Email:</strong> ${customer.email || ""}<br>
+        <strong>Phone:</strong> ${customer.phone || ""}<br>
+        <strong>Address:</strong> ${customer.address || ""}<br>
+        <strong>Payment:</strong> ${customer.payment || ""}<br>
+      `;
+
+      let box = document.getElementById("orders");
+
+      if (orders.length === 0) {
+        box.innerHTML = "No orders found.";
+        return;
+      }
+
+      let total = 0;
+      box.innerHTML = "<h3>Orders</h3>";
+
+      orders.forEach(item => {
+        let subtotal = item.price * item.qty;
+        total += subtotal;
+
+        box.innerHTML += `
+          ${item.name} x${item.qty} - &#8369;${Number(subtotal).toFixed(2)}<br>
+        `;
+      });
+
+      box.innerHTML += `<hr><strong>Total: &#8369;${Number(total).toFixed(2)}</strong>`;
+    }
+
+    function back() {
+      window.location.href = "order.html";
+    }
+
+    function clearReceipt() {
+      localStorage.removeItem("orders");
+      localStorage.removeItem("customer");
+
+      alert("Receipt cleared!");
+      loadReceipt();
+    }
+
+    loadReceipt();
+  </script>
+
+</body>
+</html>

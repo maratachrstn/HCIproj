@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Reservation</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Poppins", "Trebuchet MS", sans-serif;
+      background:
+        linear-gradient(rgba(249, 241, 228, 0.8), rgba(249, 241, 228, 0.9)),
+        url("background.jpeg") center center / cover no-repeat fixed;
+      color: #1f1f1f;
+      padding: 20px;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.94);
+      margin: 40px auto;
+      padding: 30px;
+      width: min(540px, 92vw);
+      border-radius: 22px;
+      box-shadow: 0 18px 36px rgba(50, 23, 16, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      text-align: center;
+    }
+
+    h1, h2 {
+      color: #b83a2d;
+    }
+
+    #details {
+      margin-top: 12px;
+      text-align: left;
+      line-height: 1.8;
+      background: #fff8ef;
+      border: 1px solid #f1dfc9;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(120deg, #b83a2d, #cf4d3b);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h1>Reservation</h1>
+    <h2>Your Reservation</h2>
+
+    <p id="details"></p>
+
+    <button onclick="goBack()">Back</button>
+  </div>
+
+  <script>
+    let data = JSON.parse(localStorage.getItem("reservation"));
+
+    if (data) {
+      let phone = data.phone || data.guests;
+      document.getElementById("details").innerHTML =
+        "Name: " + data.name + "<br>" +
+        "Phone: " + phone + "<br>" +
+        "Date: " + data.date + "<br>" +
+        "Time: " + data.time + "<br>" +
+        "Table: " + data.table;
+    }
+
+    function goBack() {
+      window.location.href = "reservation-success.html";
+    }
+  </script>
+
+</body>
+</html>

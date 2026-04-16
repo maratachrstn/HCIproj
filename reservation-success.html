@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservation Success</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Poppins", "Trebuchet MS", sans-serif;
+      background:
+        linear-gradient(rgba(249, 241, 228, 0.8), rgba(249, 241, 228, 0.9)),
+        url("background.jpeg") center center / cover no-repeat fixed;
+      color: #1f1f1f;
+      text-align: center;
+    }
+
+    header {
+      background: linear-gradient(90deg, #a63227 0%, #c64735 58%, #da6956 100%);
+      color: white;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 12px 24px rgba(71, 21, 15, 0.24);
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 75px);
+      padding: 20px;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.94);
+      width: min(500px, 92vw);
+      padding: 36px;
+      border-radius: 22px;
+      box-shadow: 0 18px 36px rgba(50, 23, 16, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    h2 {
+      color: #b83a2d;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: #373737;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      color: white;
+    }
+
+    .view {
+      background: linear-gradient(120deg, #b83a2d, #cf4d3b);
+    }
+
+    .logout {
+      background: #525252;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Reservation</h1>
+  </header>
+
+  <div class="container">
+    <div class="box">
+      <h2>Reservation Confirmed!</h2>
+      <p>Your table has been successfully reserved.</p>
+
+      <button class="view" onclick="viewReservation()">View Reservation</button>
+      <button class="logout" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <script>
+    function viewReservation() {
+      window.location.href = "view-reservation.html";
+    }
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>

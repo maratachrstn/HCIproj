@@ -1,0 +1,197 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DineXpress - Checkout</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Poppins", "Trebuchet MS", sans-serif;
+      background:
+        linear-gradient(rgba(249, 241, 228, 0.8), rgba(249, 241, 228, 0.9)),
+        url("background.jpeg") center center / cover no-repeat fixed;
+      color: #1f1f1f;
+    }
+
+    header {
+      background: linear-gradient(90deg, #a63227 0%, #c64735 58%, #da6956 100%);
+      color: white;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 12px 24px rgba(71, 21, 15, 0.24);
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 80px);
+      padding: 22px;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.94);
+      width: 95%;
+      max-width: 760px;
+      padding: 34px;
+      border-radius: 24px;
+      box-shadow: 0 18px 36px rgba(50, 23, 16, 0.2);
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    .box h2 {
+      color: #b83a2d;
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      margin-bottom: 10px;
+    }
+
+    .list {
+      text-align: left;
+      background: #fff6ea;
+      padding: 20px;
+      border-radius: 14px;
+      margin: 18px 0;
+      font-size: 18px;
+      min-height: 150px;
+      line-height: 1.7;
+      color: #1f1f1f;
+      border: 1px solid #f0ddc5;
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #e9ccaa;
+    }
+
+    .remove {
+      background: #4d4d4d;
+      color: white;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .remove:hover {
+      background: #2f2f2f;
+    }
+
+    .total {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 12px 0 18px;
+      color: #8b2a20;
+    }
+
+    button {
+      border: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      margin: 5px;
+      color: #fff;
+      background: linear-gradient(120deg, #b83a2d, #cf4d3b);
+    }
+
+    button:hover {
+      filter: brightness(1.04);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Checkout</h1>
+  </header>
+
+  <div class="container">
+    <div class="box">
+      <h2>Your Orders</h2>
+
+      <div class="list" id="orderList">
+        Loading orders...
+      </div>
+
+      <div class="total" id="total">
+        Total: &#8369;0.00
+      </div>
+
+      <button onclick="confirmOrder()">Confirm Order</button>
+      <button onclick="clearOrder()">Clear All</button>
+      <button onclick="goBack()">Back to Menu</button>
+    </div>
+  </div>
+
+  <script>
+    let orders = [];
+
+    function loadOrders() {
+      orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+      let list = document.getElementById("orderList");
+      list.innerHTML = "";
+
+      let total = 0;
+
+      if (orders.length === 0) {
+        list.innerHTML = "No orders yet.";
+        document.getElementById("total").innerHTML = "Total: &#8369;0.00";
+        return;
+      }
+
+      orders.forEach((item, index) => {
+        let name = item.name;
+        let price = Number(item.price) || 0;
+        let qty = Number(item.qty) || 0;
+
+        let subtotal = price * qty;
+        total += subtotal;
+
+        list.innerHTML += `
+          <div class="item">
+            <span>${name} x${qty} - &#8369;${subtotal.toFixed(2)}</span>
+            <button class="remove" onclick="removeItem(${index})">Remove</button>
+          </div>
+        `;
+      });
+
+      document.getElementById("total").innerHTML = "Total: &#8369;" + total.toFixed(2);
+    }
+
+    function removeItem(index) {
+      orders.splice(index, 1);
+      localStorage.setItem("orders", JSON.stringify(orders));
+      loadOrders();
+    }
+
+    function confirmOrder() {
+      window.location.href = "confirm.html";
+    }
+
+    function clearOrder() {
+      localStorage.removeItem("orders");
+      loadOrders();
+    }
+
+    function goBack() {
+      window.location.href = "menu.html";
+    }
+
+    loadOrders();
+  </script>
+
+</body>
+</html>

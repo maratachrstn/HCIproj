@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DineXpress</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <style></style>
+</head>
+
+<body>
+
+  <header>
+    <h1>DineXpress</h1>
+    <nav>
+      <div class="nav">
+        <button id="loginBtn" onclick="openLogin()">Login</button>
+        <button id="registerBtn" onclick="openRegister()">Register</button>
+        <button id="logoutBtn" onclick="logoutUser()" style="display:none;">Logout</button>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Sarap ng Pinas &#x1F1F5;&#x1F1ED;</h2>
+    <h3>Fresh Filipino meals delivered fast</h3>
+  </section>
+
+  <h2 class="menu-title">Menu</h2>
+
+  <section class="menu">
+    <div class="grid">
+
+      <div class="card">
+        <img src="chicken.jpeg" alt="Chicken Adobo" />
+        <h4>Chicken Adobo</h4>
+        <p class="price">&#8369;120.00</p>
+      </div>
+
+      <div class="card">
+        <img src="sinigangpork.jpeg" alt="Sinigang" />
+        <h4>Sinigang</h4>
+        <p class="price">&#8369;150.00</p>
+      </div>
+
+      <div class="card">
+        <img src="letchon.jpeg" alt="Lechon Kawali" />
+        <h4>Lechon Kawali</h4>
+        <p class="price">&#8369;180.00</p>
+      </div>
+
+    </div>
+  </section>
+
+  <h2 class="menu-title">Owner</h2>
+
+  <div class="modal" id="loginModal" aria-hidden="true">
+    <div class="modal-content">
+      <span class="close" onclick="closeLogin()">&times;</span>
+      <h3>Login</h3>
+
+      <input type="email" id="loginEmail" placeholder="Email" />
+      <div class="password-wrap">
+        <input type="password" id="loginPass" placeholder="Password" />
+        <button type="button" class="pw-toggle" onclick="togglePassword('loginPass', this)" aria-label="Show password">Show</button>
+      </div>
+
+      <button onclick="loginUser()" class="btn">Sign In</button>
+
+      <p>
+        Don't have an account?
+        <a href="#" onclick="switchToRegister()">Register</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="modal" id="registerModal" aria-hidden="true">
+    <div class="modal-content">
+      <span class="close" onclick="closeRegister()">&times;</span>
+      <h3>Register</h3>
+
+      <input type="email" id="regEmail" placeholder="Email" />
+      <div class="password-wrap">
+        <input type="password" id="regPass" placeholder="Password" />
+        <button type="button" class="pw-toggle" onclick="togglePassword('regPass', this)" aria-label="Show password">Show</button>
+      </div>
+      <div class="password-wrap">
+        <input type="password" id="regConfirm" placeholder="Confirm Password" />
+        <button type="button" class="pw-toggle" onclick="togglePassword('regConfirm', this)" aria-label="Show password">Show</button>
+      </div>
+
+      <button onclick="registerUser()" class="btn">Sign Up</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

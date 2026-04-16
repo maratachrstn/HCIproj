@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DineXpress - Confirmation</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Poppins", "Trebuchet MS", sans-serif;
+      background:
+        linear-gradient(rgba(249, 241, 228, 0.8), rgba(249, 241, 228, 0.9)),
+        url("background.jpeg") center center / cover no-repeat fixed;
+      color: #1f1f1f;
+    }
+
+    header {
+      background: linear-gradient(90deg, #a63227 0%, #c64735 58%, #da6956 100%);
+      color: white;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 12px 24px rgba(71, 21, 15, 0.24);
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 80px);
+      padding: 20px;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.94);
+      width: 95%;
+      max-width: 660px;
+      padding: 30px;
+      border-radius: 22px;
+      box-shadow: 0 18px 36px rgba(50, 23, 16, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    .box h2 {
+      color: #b83a2d;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin: 9px 0;
+      border: 1px solid #d8d8d8;
+      border-radius: 12px;
+      font-size: 15px;
+      background: #fff;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 12px;
+      background: linear-gradient(120deg, #b83a2d, #cf4d3b);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      filter: brightness(1.04);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Order Confirmation</h1>
+  </header>
+
+  <div class="container">
+    <div class="box">
+
+      <h2>Customer Details</h2>
+
+      <input type="text" id="name" placeholder="Full Name">
+      <input type="email" id="email" placeholder="Email Address">
+      <input type="text" id="phone" placeholder="Phone Number (09123456789)" maxlength="11">
+      <input type="text" id="address" placeholder="Delivery Address">
+
+      <select id="payment">
+        <option value="">Select Payment Method</option>
+        <option>Cash on Delivery</option>
+        <option>GCash</option>
+        <option>Credit Card</option>
+      </select>
+
+      <button onclick="placeOrder()">Order</button>
+
+    </div>
+  </div>
+
+  <script>
+    function placeOrder() {
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let phone = document.getElementById("phone").value;
+      let address = document.getElementById("address").value;
+      let payment = document.getElementById("payment").value;
+
+      if (!name || !email || !phone || !address || !payment) {
+        alert("Please complete all fields!");
+        return;
+      }
+
+      if (!email.endsWith("@gmail.com")) {
+        alert("Email must end with @gmail.com only!");
+        return;
+      }
+
+      if (!/^\d{11}$/.test(phone)) {
+        alert("Phone number must be exactly 11 digits!");
+        return;
+      }
+
+      localStorage.setItem("customer", JSON.stringify({
+        name,
+        email,
+        phone,
+        address,
+        payment
+      }));
+
+      window.location.href = "order.html";
+    }
+  </script>
+
+</body>
+</html>

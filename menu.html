@@ -1,0 +1,414 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pinoy Clasico - Menu</title>
+
+  <style>
+    :root {
+      --bg: #fff8e7;
+      --text: #1b1b1b;
+      --header-bg: #d62828;
+      --header-text: #ffffff;
+      --chip-bg: #d62828;
+      --chip-text: #ffffff;
+      --card-bg: #ffffff;
+      --shadow: rgba(0, 0, 0, 0.2);
+    }
+
+    body.dark {
+      --bg: #141414;
+      --text: #f5f5f5;
+      --header-bg: #1f1f1f;
+      --header-text: #f5f5f5;
+      --chip-bg: #2f2f2f;
+      --chip-text: #f5f5f5;
+      --card-bg: #232323;
+      --shadow: rgba(0, 0, 0, 0.4);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", "Trebuchet MS", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 15px;
+      text-align: center;
+      position: relative;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      right: 15px;
+      top: 12px;
+      background: #ffffff;
+      color: #1b1b1b;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    body.dark .theme-toggle {
+      background: #3a3a3a;
+      color: #f5f5f5;
+    }
+
+    .logout-btn {
+      position: absolute;
+      left: 15px;
+      top: 12px;
+      background: #ffffff;
+      color: #1b1b1b;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    body.dark .logout-btn {
+      background: #3a3a3a;
+      color: #f5f5f5;
+    }
+
+    .categories {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 20px;
+      flex-wrap: wrap;
+    }
+
+    .order-note {
+      text-align: center;
+      font-weight: bold;
+      margin: 5px 20px 0;
+    }
+
+    .categories button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 20px;
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      cursor: pointer;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      padding: 20px;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 15px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 5px 15px var(--shadow);
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .price {
+      font-weight: bold;
+    }
+
+    .quantity {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .quantity button {
+      background: #d62828;
+      color: white;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .qty {
+      width: 60px;
+      text-align: center;
+      font-weight: bold;
+      padding: 5px;
+    }
+
+    .card button {
+      margin-top: 10px;
+      padding: 10px;
+      border: none;
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .proceed {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #d62828;
+      color: white;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 30px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+    <h1>DineXpress Menu</h1>
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">Dark Mode</button>
+  </header>
+
+  <div class="categories">
+    <button onclick="filterMenu('all')">All</button>
+    <button onclick="filterMenu('pork')">Pork</button>
+    <button onclick="filterMenu('meat')">Meat</button>
+    <button onclick="filterMenu('vegetable')">Vegetable</button>
+    <button onclick="filterMenu('drinks')">Drinks</button>
+  </div>
+  <p class="order-note">Place your order at maximum.</p>
+
+  <div class="menu">
+
+    <div class="card pork">
+      <img src="pork.jpeg" alt="Pork Adobo">
+      <h3>Pork Adobo</h3>
+      <span class="price">&#8369;120.00</span>
+
+      <div class="quantity">
+        <button onclick="changeQty(this,-1)">-</button>
+        <input type="number" class="qty" value="0" min="0">
+        <button onclick="changeQty(this,1)">+</button>
+      </div>
+
+      <button onclick="orderItem(this)">Order</button>
+    </div>
+
+    <div class="card pork">
+      <img src="letchon.jpeg" alt="Lechon Kawali">
+      <h3>Lechon Kawali</h3>
+      <span class="price">&#8369;150.00</span>
+
+      <div class="quantity">
+        <button onclick="changeQty(this,-1)">-</button>
+        <input type="number" class="qty" value="0" min="0">
+        <button onclick="changeQty(this,1)">+</button>
+      </div>
+
+      <button onclick="orderItem(this)">Order</button>
+    </div>
+
+    <div class="card meat">
+      <img src="caldereta.jpeg" alt="Beef Caldereta">
+      <h3>Beef Caldereta</h3>
+      <span class="price">&#8369;180.00</span>
+
+      <div class="quantity">
+        <button onclick="changeQty(this,-1)">-</button>
+        <input type="number" class="qty" value="0" min="0">
+        <button onclick="changeQty(this,1)">+</button>
+      </div>
+
+      <button onclick="orderItem(this)">Order</button>
+    </div>
+
+    <div class="card meat">
+      <img src="inasal.jpeg" alt="Chicken Inasal">
+      <h3>Chicken Inasal</h3>
+      <span class="price">&#8369;130.00</span>
+
+      <div class="quantity">
+        <button onclick="changeQty(this,-1)">-</button>
+        <input type="number" class="qty" value="0" min="0">
+        <button onclick="changeQty(this,1)">+</button>
+      </div>
+
+      <button onclick="orderItem(this)">Order</button>
+    </div>
+
+    <div class="card meat">
+      <img src="chicken.jpeg" alt="Adobo Chicken">
+      <h3>Adobo Chicken</h3>
+      <span class="price">&#8369;125.00</span>
+
+      <div class="quantity">
+        <button onclick="changeQty(this,-1)">-</button>
+        <input type="number" class="qty" value="0" min="0">
+        <button onclick="changeQty(this,1)">+</button>
+      </div>
+
+      <button onclick="orderItem(this)">Order</button>
+    </div>
+
+    <div class="card vegetable">
+      <img src="pakbet.jpeg" alt="Pinakbet">
+      <h3>Pinakbet</h3>
+      <span class="price">&#8369;90.00</span>
+
+      <div class="quantity">
+        <button onclick="changeQty(this,-1)">-</button>
+        <input type="number" class="qty" value="0" min="0">
+        <button onclick="changeQty(this,1)">+</button>
+      </div>
+
+      <button onclick="orderItem(this)">Order</button>
+    </div>
+
+    <div class="card vegetable">
+      <img src="laing.jpeg" alt="Laing">
+      <h3>Laing</h3>
+      <span class="price">&#8369;95.00</span>
+
+      <div class="quantity">
+        <button onclick="changeQty(this,-1)">-</button>
+        <input type="number" class="qty" value="0" min="0">
+        <button onclick="changeQty(this,1)">+</button>
+      </div>
+
+      <button onclick="orderItem(this)">Order</button>
+    </div>
+
+    <div class="card drinks">
+      <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e" alt="Iced Tea">
+      <h3>Iced Tea</h3>
+      <span class="price">&#8369;40.00</span>
+
+      <div class="quantity">
+        <button onclick="changeQty(this,-1)">-</button>
+        <input type="number" class="qty" value="0" min="0">
+        <button onclick="changeQty(this,1)">+</button>
+      </div>
+
+      <button onclick="orderItem(this)">Order</button>
+    </div>
+
+  </div>
+
+  <button class="proceed" id="proceedBtn" onclick="proceed()">PROCEED TO CHECKOUT</button>
+
+  <script>
+    const MAX_QTY_PER_ITEM = 10;
+
+    function changeQty(btn, val) {
+      let container = btn.parentElement;
+      let input = container.querySelector(".qty");
+
+      let current = parseInt(input.value, 10) || 0;
+      current = Math.max(0, Math.min(MAX_QTY_PER_ITEM, current + val));
+
+      input.value = current;
+    }
+
+    function orderItem(btn) {
+      let card = btn.parentElement;
+      let qtyInput = card.querySelector(".qty");
+
+      let name = card.querySelector("h3").innerText;
+      let priceText = card.querySelector(".price").innerText;
+      let price = parseFloat(priceText.replace(/[^0-9.]/g, ""));
+      let qty = parseInt(qtyInput.value, 10);
+
+      if (!qty || qty <= 0) {
+        alert("Select quantity first!");
+        return;
+      }
+
+      if (qty > MAX_QTY_PER_ITEM) {
+        alert("Maximum quantity per item is " + MAX_QTY_PER_ITEM + ".");
+        qtyInput.value = MAX_QTY_PER_ITEM;
+        return;
+      }
+
+      let orders = JSON.parse(localStorage.getItem("orders")) || [];
+      let existing = orders.find(item => item.name === name);
+
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        orders.push({ name, price, qty });
+      }
+
+      localStorage.setItem("orders", JSON.stringify(orders));
+      document.getElementById("proceedBtn").style.display = "block";
+
+      btn.innerText = "Added";
+      setTimeout(() => {
+        btn.innerText = "Order";
+      }, 900);
+
+      qtyInput.value = 0;
+    }
+
+    function proceed() {
+      window.location.href = "proced.html";
+    }
+
+    function filterMenu(cat) {
+      document.querySelectorAll(".card").forEach(card => {
+        card.style.display =
+          cat === "all" || card.classList.contains(cat)
+            ? "block"
+            : "none";
+      });
+    }
+
+    (function initProceedButton() {
+      let orders = JSON.parse(localStorage.getItem("orders")) || [];
+      if (orders.length > 0) {
+        document.getElementById("proceedBtn").style.display = "block";
+      }
+    })();
+
+    function applyTheme(theme) {
+      const isDark = theme === "dark";
+      document.body.classList.toggle("dark", isDark);
+      const toggle = document.getElementById("themeToggle");
+      toggle.innerText = isDark ? "Light Mode" : "Dark Mode";
+    }
+
+    function toggleTheme() {
+      const current = localStorage.getItem("theme") || "light";
+      const next = current === "dark" ? "light" : "dark";
+      localStorage.setItem("theme", next);
+      applyTheme(next);
+    }
+
+    function logout() {
+      localStorage.removeItem("isLoggedIn");
+      window.location.href = "index.html";
+    }
+
+    (function initTheme() {
+      const saved = localStorage.getItem("theme") || "light";
+      applyTheme(saved);
+    })();
+  </script>
+
+</body>
+</html>
